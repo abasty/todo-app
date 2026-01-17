@@ -2,6 +2,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('todo-form');
   const input = document.getElementById('todo-input');
   const list = document.getElementById('todo-list');
+  const themeToggle = document.getElementById('theme-toggle');
+
+  const THEME_KEY = 'theme';
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+  }
+
+  function initTheme() {
+    const stored = localStorage.getItem(THEME_KEY);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = stored || (prefersDark ? 'dark' : 'light');
+    applyTheme(theme);
+  }
+
+  function toggleTheme() {
+    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+  }
+
+  if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
 
   let todos = JSON.parse(localStorage.getItem('todos') || '[]');
 
@@ -65,5 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
     input.focus();
   });
 
+  initTheme();
   render();
 });
