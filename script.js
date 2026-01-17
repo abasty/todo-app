@@ -41,11 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
     list.innerHTML = '';
     todos.forEach(todo => {
       const li = document.createElement('li');
-      li.className = 'todo-item';
+      li.className = 'todo-item enter';
 
       const left = document.createElement('div');
-      left.style.display = 'flex';
-      left.style.alignItems = 'center';
+      left.className = 'left';
 
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
@@ -67,9 +66,13 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.dataset.id = todo.id;
 
       btn.addEventListener('click', () => {
-        todos = todos.filter(t => t.id !== todo.id);
-        save();
-        render();
+        // play removing animation then update state
+        li.classList.add('removing');
+        setTimeout(() => {
+          todos = todos.filter(t => t.id !== todo.id);
+          save();
+          render();
+        }, 300);
       });
 
       left.appendChild(checkbox);
